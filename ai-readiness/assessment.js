@@ -1,4 +1,4 @@
-import {SECTIONS,QUESTIONS,EXAMPLES,ANSWERS,CRITICAL_NOTE,INDUSTRIES,SIZES,MAX,SECTION_MAX,COMMENT_MAX,QUALIFIER,ALL_FULL,score} from "./data.js";
+import {SECTIONS,QUESTIONS,EXAMPLES,ANSWERS,CRITICAL_NOTE,URGENCY,INDUSTRIES,SIZES,MAX,SECTION_MAX,COMMENT_MAX,QUALIFIER,ALL_FULL,score} from "./data.js";
 // Web3Forms access key for the assessment form (public by design). Delivers to info@akhivex.com.
 const KEY="a0b14bf3-e349-4854-8eeb-ae8c82c61865";
 // Shared hCaptcha site key used by Web3Forms (free plan).
@@ -15,7 +15,7 @@ const L=["A","B","C","D"];
 function progress(){const n=S.answers.filter(Boolean).length;$("prog").value=n;$("ptext").textContent=`${n} of ${N} questions answered`}
 function build(){
  $("qs").innerHTML=SECTIONS.map((s,i)=>`<section class="qsec"><h2>${L[i]}. ${s.name}</h2>`+s.q.map((q,j)=>{const n=i*3+j;return `<fieldset class="q" id="fq${n}"><legend><span class="qn">${n+1}.</span> ${esc(q.t)}</legend><p class="eg">${esc(q.e)}</p><div class="seg">${Object.keys(ANSWERS).map(v=>`<label class="opt"><input type="radio" name="q${n}" value="${v}" ${S.answers[n]===v?"checked":""}><span>${ANSWERS[v]}</span></label>`).join("")}</div><label class="clab" for="c${n}">Additional comments (optional)</label><textarea id="c${n}" name="c${n}" rows="2" maxlength="${COMMENT_MAX}" dir="auto" placeholder="Add any relevant details or explain your answer…">${esc(S.comments[n]||"")}</textarea><div class="cc" id="cc${n}" aria-hidden="true">${(S.comments[n]||"").length} / ${COMMENT_MAX}</div></fieldset>`}).join("")+`</section>`).join("");
- $("details").innerHTML=`<section class="qsec"><h2>Your company and contact information</h2><p class="hint">Fields marked * are required.</p><div class="formgrid">${input("name","Full name","text",1,100,"name")}${input("email","Business email address","email",1,200,"email")}${input("company","Company name","text",1,120,"organization")}${input("jobTitle","Job title","text",0,100,"organization-title")}${select("industry","Industry",INDUSTRIES)}${select("size","Company size",SIZES)}${input("country","Country","text",0,60,"country-name")}</div><div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><label class="consent"><input type="checkbox" name="consent" ${S.c.consent?"checked":""}><span>I agree that AKHIvex may use the information provided, including my optional comments, to process my assessment and contact me regarding its results and relevant services. I will not enter confidential or sensitive information. Please refer to the <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</span></label><div id="spambox" style="margin-top:16px"></div></section>`;
+ $("details").innerHTML=`<section class="qsec"><h2>Your company and contact information</h2><p class="hint">Fields marked * are required.</p><div class="formgrid">${input("name","Full name","text",1,100,"name")}${input("email","Business email address","email",1,200,"email")}${input("company","Company name","text",1,120,"organization")}${input("jobTitle","Job title","text",0,100,"organization-title")}${select("industry","Industry",INDUSTRIES)}${select("size","Company size",SIZES)}${input("country","Country","text",0,60,"country-name")}<div class="field"><label for="urgency">When do you need to act? *</label><select id="urgency" name="urgency" required><option value="">Select…</option>${URGENCY.map(o=>`<option ${S.c.urgency===o?"selected":""}>${esc(o)}</option>`).join("")}</select></div></div><div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><label class="consent"><input type="checkbox" name="consent" ${S.c.consent?"checked":""}><span>I agree that AKHIvex may use the information provided, including my optional comments, to process my assessment and contact me regarding its results and relevant services. I will not enter confidential or sensitive information. Please refer to the <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</span></label><div id="spambox" style="margin-top:16px"></div></section>`;
  progress();spam();
 }
 async function spam(){
@@ -35,7 +35,7 @@ function payload(){
  const f=new FormData(),put=(k,v)=>f.append(k,v);
  put("access_key",KEY);put("subject","New AI Readiness Assessment – "+c.company);put("from_name","AKHIvex Website");
  put("name",c.name);put("email",c.email);put("Company",c.company);put("Job title",c.jobTitle||"-");put("Industry",c.industry||"-");put("Company size",c.size||"-");put("Country",c.country||"-");
- put("Submitted",when);put("TOTAL SCORE",`${r.total}/${MAX} - ${r.band.name}`);
+ put("Submitted",when);put("Urgency",c.urgency||"Not stated");put("TOTAL SCORE",`${r.total}/${MAX} - ${r.band.name}`);
  put("Section scores",SECTIONS.map((s,i)=>`${s.name}: ${r.sections[i]}/${SECTION_MAX}`).join("\n"));
  put("Critical gaps",lines(r.critical,g=>`Q${g.n} ${ANSWERS[g.a]} (${CRITICAL_NOTE[g.n]}): ${g.q}`));
  put("Identified gaps",lines(r.gaps,g=>`Q${g.n} ${ANSWERS[g.a]}${g.critical?" [CRITICAL]":""}: ${g.q}`));
@@ -49,7 +49,7 @@ $("form").addEventListener("submit",async e=>{
  e.preventDefault();if(busy)return;$("msg").textContent="";
  const miss=S.answers.findIndex(x=>!x);
  if(miss>-1)return fail(`Please answer question ${miss+1}.`,document.querySelector(`[name=q${miss}]`));
- const bad=[...$("details").querySelectorAll("input[required]")].find(x=>!x.value.trim()||!x.checkValidity());
+ const bad=[...$("details").querySelectorAll("input[required],select[required]")].find(x=>!x.value.trim()||!x.checkValidity());
  if(bad)return fail(bad.type==="email"?"Please enter a valid email address.":"Please complete the required fields.",bad);
  if(!S.c.consent)return fail("Please accept the privacy consent.",document.querySelector("[name=consent]"));
  if(e.target.elements.website.value)return fail("Submission rejected.");
@@ -71,15 +71,16 @@ function results(focus){
  <h2 tabindex="-1">Your AI Readiness Assessment Results</h2><p>Here is where your organization stands today, what to fix first and where to start.</p>
  <p class="hint noprint">Your assessment has been sent to AKHIvex. Save your report below to keep a copy.</p>
  <dl class="det">${det.map(([k,v])=>`<div><dt>${k}</dt><dd dir="auto">${esc(v)}</dd></div>`).join("")}</dl>
- <div class="scorebox"><div class="score">${r.total}<small>/${MAX}</small></div><div><div class="band">${r.band.name}</div><div class="hint">AI readiness score</div></div></div><h3 class="bhead">${r.band.head}</h3><p>${r.band.text}</p><p class="hint">${QUALIFIER}</p>
+ <div class="scorebox"><div class="score">${r.total}<small>/${MAX}</small></div><div><div class="band">${r.band.name}</div><div class="hint">AI readiness score</div></div></div><h3 class="bhead">${r.band.head}</h3><p>${r.band.text}</p><p><strong>Urgency:</strong> ${esc(c.urgency||"Not stated")}</p><p class="hint">${QUALIFIER}</p>
  ${r.critical.length?`<div class="warn"><strong>Critical gaps to address, whatever your score</strong><p class="hint">Data ownership, security and technology approval protect your organization when you adopt any new technology, including AI.</p><ul>${r.critical.map(g=>`<li><strong>Q${g.n} (${ANSWERS[g.a]}) · ${CRITICAL_NOTE[g.n]}:</strong> ${esc(g.q)}</li>`).join("")}</ul></div>`:""}
  <div class="actions noprint"><button type="button" class="btn" id="dl">Download My Report (PDF)</button><a class="btn light" href="/#contact" target="_blank" rel="noopener">Discuss Your AI Transformation</a></div><p id="dlmsg" class="hint noprint" role="status">The report opens your browser’s print window. Choose “Save as PDF” as the destination.</p>
  <h3>Results by section</h3>${SECTIONS.map((s,i)=>`<div class="bar"><span>${L[i]}. ${s.name}</span><strong>${r.sections[i]} / ${SECTION_MAX}</strong><i aria-hidden="true"><b class="${r.sections[i]===SECTION_MAX?"hi":r.sections[i]>=4?"mid":"lo"}" style="width:${r.sections[i]/SECTION_MAX*100}%"></b></i></div>`).join("")}
- <h3>Recommended next steps</h3>${r.allFull?`<p>${ALL_FULL}</p>`:`<p class="hint">Starting with your lowest-scoring sections.</p><ol>${r.recs.map(n=>`<li><strong>${n.area} (${n.score} / ${SECTION_MAX}).</strong> ${n.text}</li>`).join("")}</ol>`}
- ${["no","partially"].map(v=>{const l=r.gaps.filter(g=>g.a===v);return l.length?`<h3>${v==="no"?"Not in place (No)":"Partly in place (Partially)"}</h3><ul>${l.map(g=>`<li>Q${g.n}: ${esc(g.q)}${g.critical?" <strong>(Critical)</strong>":""}</li>`).join("")}</ul>`:""}).join("")}
+ <h3>Gaps and concerns</h3><p>${r.summary}</p>
+ <h3>Where to start</h3>${r.allFull?`<p>${ALL_FULL}</p>`:`<ol>${r.recs.slice(0,2).map(n=>`<li><strong>${n.area} (${n.score} / ${SECTION_MAX}).</strong> ${n.text}</li>`).join("")}</ol>`}<p><strong>What happens next:</strong> We’ll review your answers and contact you within 1 business day to arrange a short call and agree the next actions.</p>
+
  <h3>Your answers and comments</h3><div class="answers">${SECTIONS.map((s,i)=>`<h4>${L[i]}. ${s.name}</h4>`+s.q.map((q,j)=>{const n=i*3+j,t=S.comments[n].trim();return `<div class="ans"><div><span>${n+1}. ${esc(q.t)}</span><b>${ANSWERS[S.answers[n]]}</b></div>${t?`<p class="cm" dir="auto"><em>Comment:</em> ${esc(t)}</p>`:""}</div>`}).join("")).join("")}</div>
  <p class="hint">${QUALIFIER}</p>
- <div class="cta"><h3>Ready to Start Your AI Transformation?</h3><p>You don’t have to navigate the journey alone. AKHIvex can help you close the gaps, identify the right AI opportunities and move towards implementation.</p><a class="btn noprint" href="/#contact" target="_blank" rel="noopener">Discuss Your AI Transformation</a><p class="noprint">Or email us at <a href="mailto:info@akhivex.com">info@akhivex.com</a></p><p class="noprint">Thank you. We will contact you.</p><p class="printonly">Contact: info@akhivex.com</p></div>
+ <div class="cta"><h3>You’ve Taken a Smart First Step</h3><p>Taking time to assess your AI readiness is how better decisions begin. Acting on what you’ve learned is what moves your organization forward.</p><p>You don’t have to do it alone. We’re here to help you turn your priorities into practical next steps.</p><p class="noprint">Prefer to start now? Get in touch.</p><a class="btn noprint" href="/#contact" target="_blank" rel="noopener">Discuss Your AI Transformation</a><p class="noprint">Or email us at <a href="mailto:info@akhivex.com">info@akhivex.com</a></p><p class="printonly">Contact: info@akhivex.com</p></div>
  <p class="noprint"><button type="button" class="btn light" id="again" style="margin-top:18px">Start a new assessment</button></p>`;
  const title=document.title;
  $("dl").onclick=()=>{document.title="AKHIvex-AI-Readiness-Report";window.print()};

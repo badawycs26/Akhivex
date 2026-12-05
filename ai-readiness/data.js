@@ -25,6 +25,7 @@ export const EXAMPLES = SECTIONS.flatMap(s=>s.q.map(x=>x.e));
 export const ANSWERS = {yes:"Yes",partially:"Partially",no:"No"};
 export const CRITICAL = [6,9,12];
 export const CRITICAL_NOTE = {6:"Data ownership and access",9:"Cybersecurity and data protection",12:"Approval of new technology"};
+export const URGENCY = ["Within 3 months","3–6 months","6–12 months","No fixed date"];
 export const INDUSTRIES = ["Banking & Fintech","Government","Insurance","Telecom","Healthcare","Retail","Energy","Technology","Education","Other"];
 export const SIZES = ["1–50 employees","51–250 employees","251–1,000 employees","More than 1,000 employees"];
 export const MAX = 24, SECTION_MAX = 6, COMMENT_MAX = 500;
@@ -36,10 +37,22 @@ export const QUALIFIER = "These results are an indicative self-assessment based 
 export const ALL_FULL = "All four areas scored full marks. Choose one or two valuable use cases and plan a small, practical pilot, keeping data ownership, security and technology approval in place as you grow.";
 const TIE = [1,2,3,0];
 const PTS = {yes:2,partially:1,no:0};
+const AREA = ["identifying the processes that could benefit","documentation of your key processes","measurable business outcomes","availability of data in digital form","data accuracy and completeness","data ownership and access","access to data in your business systems","IT capacity for new solutions","cybersecurity and data protection","senior sponsorship","cooperation between business and IT teams","approval of new technology"];
+const join = l => l.length<2?l.join(""):l.slice(0,-1).join(", ")+" and "+l[l.length-1];
+function summary(gaps){
+ if(!gaps.length)return "No major concerns came out of your answers. We can help you keep that position as your plans move into action.";
+ const top=[...gaps].sort((x,y)=>y.critical-x.critical||(x.a==="no"?0:1)-(y.a==="no"?0:1)||x.n-y.n).slice(0,3);
+ const no=top.filter(g=>g.a==="no").map(g=>AREA[g.n-1]), part=top.filter(g=>g.a==="partially").map(g=>AREA[g.n-1]), t=[];
+ if(no.length)t.push(`To move forward with confidence, ${no.length>1?"the first areas to address are":"the first area to address is"} ${join(no)}.`);
+ if(part.length)t.push(`There is ${no.length?"also ":""}room to strengthen ${join(part)}.`);
+ if(gaps.length>top.length)t.push("Your full answers below show the other areas we can look at together.");
+ t.push("These are common starting points, and we can work through them with you.");
+ return t.join(" ");
+}
 export function score(a){
  const points=a.map(x=>PTS[x]||0), total=points.reduce((s,p)=>s+p,0);
  const sections=SECTIONS.map((s,i)=>points.slice(i*3,i*3+3).reduce((x,p)=>x+p,0));
  const gaps=a.map((x,i)=>({n:i+1,q:QUESTIONS[i],a:x,critical:CRITICAL.includes(i+1)})).filter(g=>g.a!=="yes");
  const order=[0,1,2,3].filter(i=>sections[i]<SECTION_MAX).sort((x,y)=>sections[x]-sections[y]||TIE.indexOf(x)-TIE.indexOf(y));
- return {total,sections,band:BANDS.find(b=>total<=b.max),gaps,critical:gaps.filter(g=>g.critical),recs:order.map(i=>({area:SECTIONS[i].name,score:sections[i],text:SECTIONS[i].rec})),allFull:order.length===0};
+ return {summary:summary(gaps),total,sections,band:BANDS.find(b=>total<=b.max),gaps,critical:gaps.filter(g=>g.critical),recs:order.map(i=>({area:SECTIONS[i].name,score:sections[i],text:SECTIONS[i].rec})),allFull:order.length===0};
 }
