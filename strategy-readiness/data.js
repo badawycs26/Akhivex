@@ -25,11 +25,23 @@ export const SIZES = ["1–50 employees","51–250 employees","251–1,000 emplo
 export const SCORE_MAX = 12, COMMENT_MAX = 500;
 export const QUALIFIER = "These results are an indicative self-assessment based on your answers. They are not an audit or a certified strategic evaluation.";
 const OUTCOMES = {
- engage:{name:"Ready to engage",ready:"Yes. Your answers suggest you are ready to start strategic planning.",head:"You’re Ready to Shape Your Strategy",text:"Your answers show a real need for strategic planning and the readiness to act on it. A focused discussion can define the scope, priorities and first steps.",cta:"Discuss Your Strategy",first:"Agree the scope, sponsor and key decisions the strategy must address."},
- scope:{name:"Start with a focused scoping discussion",ready:"Partly. Scope the work and close the main gaps at the start.",head:"Start with a Focused Scope",text:"Your organization has a real strategic need and some of the conditions to act on it. A scoping discussion can set a manageable starting point and deal with the gaps early.",cta:"Discuss Your Strategy Scope",first:"Define a limited first scope around your most pressing priority."},
- prepare:{name:"Prepare first, with our help",ready:"Not yet. Some preparation is needed before a full strategy engagement.",head:"Prepare the Ground for Your Strategy",text:"Your answers show a real strategic need, but important conditions for acting on a strategy are not yet in place. AKHIvex can help you prepare before a full engagement.",cta:"Discuss How to Prepare",first:"Agree what must be in place before a full strategy engagement, starting with leadership support."},
- review:{name:"No pressing need identified",ready:"A full strategy engagement does not appear to be a pressing need right now.",head:"Keep Your Strategy on Track",text:"Your answers do not point to a pressing need for a new strategy. A short review can test your current direction and confirm that execution stays on course.",cta:"Discuss a Strategy Review",first:"Review your direction and progress at least once a year, or when a major change comes up."}};
+ engage:{name:"Ready to engage",ready:"Ready to move. Your answers suggest you are well placed to start strategic planning. Contact us to agree the scope and first steps.",head:"You’re Ready to Shape Your Strategy",text:"Your answers show a real need for strategic planning and the readiness to act on it. A focused discussion can define the scope, priorities and first steps.",cta:"Discuss Your Strategy",first:"Agree the scope, sponsor and key decisions the strategy must address."},
+ scope:{name:"Start with a focused scoping discussion",ready:"Your next step: a focused start. You have a clear need and useful foundations. Contact us to agree a manageable scope and address the main gaps early.",head:"Start with a Focused Scope",text:"Your organization has a real strategic need and some of the conditions to act on it. A scoping discussion can set a manageable starting point and deal with the gaps early.",cta:"Discuss Your Strategy Scope",first:"Define a limited first scope around your most pressing priority."},
+ prepare:{name:"Prepare first, with our help",ready:"Your next step: preparation. Your organization has a clear need for strategic planning. Contact us, and we’ll help you put the right foundations in place before the full strategy work.",head:"Prepare the Ground for Your Strategy",text:"Your answers show a real strategic need, but important conditions for acting on a strategy are not yet in place. AKHIvex can help you prepare before a full engagement.",cta:"Discuss How to Prepare",first:"Agree what must be in place before a full strategy engagement, starting with leadership support."},
+ review:{name:"No pressing need identified",ready:"Your next step: stay on track. Your answers do not point to a pressing need for a full strategy engagement. Contact us if you would like a short review.",head:"Keep Your Strategy on Track",text:"Your answers do not point to a pressing need for a new strategy. A short review can test your current direction and confirm that execution stays on course.",cta:"Discuss a Strategy Review",first:"Review your direction and progress at least once a year, or when a major change comes up."}};
 const PTS = {yes:2,partially:1,no:0};
+const AREA = {1:"your long-term direction",2:"your documented strategy",3:"the link between technology investments and objectives",4:"turning priorities into initiatives",5:"the way you measure progress",7:"leadership commitment",8:"agreement on priorities among decision-makers",9:"reliable business data",10:"the availability of internal people",11:"resources for implementation",12:"ownership and progress reviews"};
+const join = l => l.length<2?l.join(""):l.slice(0,-1).join(", ")+" and "+l[l.length-1];
+function summary(order){
+ if(!order.length)return "No major concerns came out of your answers. We can help you keep that position as your plans move into action.";
+ const top=order.slice(0,3), no=top.filter(g=>g.a==="no").map(g=>AREA[g.n]), part=top.filter(g=>g.a==="partially").map(g=>AREA[g.n]);
+ const t=[];
+ if(no.length)t.push(`To move forward with confidence, ${no.length>1?"the first areas to address are":"the first area to address is"} ${join(no)}.`);
+ if(part.length)t.push(`There is ${no.length?"also ":""}room to strengthen ${join(part)}.`);
+ if(order.length>top.length)t.push("Your full answers below show the other areas we can look at together.");
+ t.push("These are common starting points, and we can work through them with you.");
+ return t.join(" ");
+}
 export const level = n => n<=4?"Low":n<=8?"Moderate":"High";
 export function score(a){
  const need=a.slice(0,6).reduce((s,x,i)=>s+(i<5?2-PTS[x]:PTS[x]),0);
@@ -41,5 +53,5 @@ export function score(a){
  const driver=a[5]==="no"?null:items[5];
  const critical=gaps.filter(g=>g.critical);
  const order=[...gaps].sort((x,y)=>y.critical-x.critical||(x.a==="no"?0:1)-(y.a==="no"?0:1)||x.n-y.n);
- return {need,ready,needLevel:level(need),readyLevel:level(ready),key,outcome:OUTCOMES[key],strengths,gaps,driver,critical,order};
+ return {summary:summary(order),need,ready,needLevel:level(need),readyLevel:level(ready),key,outcome:OUTCOMES[key],strengths,gaps,driver,critical,order};
 }
