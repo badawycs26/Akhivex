@@ -29,9 +29,9 @@ export const INDUSTRIES = ["Banking & Fintech","Government","Insurance","Telecom
 export const SIZES = ["1–50 employees","51–250 employees","251–1,000 employees","More than 1,000 employees"];
 export const MAX = 24, SECTION_MAX = 6, COMMENT_MAX = 500;
 const BANDS = [
- {max:8,name:"Early Foundations",text:"Significant preparation is needed before starting AI initiatives. Focus on business priorities, data foundations, technology capabilities and organizational ownership."},
- {max:16,name:"Developing Readiness",text:"Some important foundations are already in place, but gaps need to be addressed before moving forward with AI implementation."},
- {max:24,name:"Strong Foundations",text:"The organization appears well positioned to explore AI opportunities. Focus on selecting valuable use cases and planning practical implementation."}];
+ {max:8,name:"Early Foundations",head:"Your AI Transformation Starts Here",text:"Your organization has an opportunity to build the foundations for AI adoption. Don’t let current gaps delay progress. AKHIvex can help you establish the right foundations, identify practical opportunities and start your AI transformation."},
+ {max:16,name:"Developing Readiness",head:"You’re Ready to Take the Next Step",text:"Your organization already has some important foundations in place. Let’s address the remaining gaps, identify high-value AI opportunities and turn your readiness into practical implementation."},
+ {max:24,name:"Strong Foundations",head:"Let’s Turn Your Readiness into Results",text:"Your organization has strong foundations for AI adoption. Now is the time to identify the right opportunities, prioritize implementation and accelerate your AI transformation with measurable business outcomes."}];
 export const QUALIFIER = "These results are an indicative self-assessment based on your answers. They are not an audit, certification or compliance opinion.";
 export const ALL_FULL = "All four areas scored full marks. Choose one or two valuable use cases and plan a small, practical pilot, keeping data ownership, security and technology approval in place as you grow.";
 const TIE = [1,2,3,0];
