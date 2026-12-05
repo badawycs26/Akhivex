@@ -5,7 +5,7 @@ Read this file before you run any prompt or change anything. Owner: Badawy.
 ## 1. Where things live
 - **GitHub repo `badawycs26/Akhivex`, branch `main`, is the source of truth for the site code.** It is a flat folder: `index.html` at the root, plus `ai-readiness/`, the four service pages, `privacy/`, `gen/gen.py` and the shared files.
 - **The Project folder `akhivex-site/`** holds the same files so every chat can read them, plus `TASKS.md` (the task log) and `README.md` (how the site and the assessment work). `TASKS.md` lives only in the Project.
-- The live site (akhivex.com, Cloudflare Worker `cold-disk-08a6`) is updated by **Badawy uploading a zip by hand in the Cloudflare dashboard**. Pushing to GitHub does not publish anything.
+- The live site is akhivex.com (Cloudflare Worker `cold-disk-08a6`). A deploy config (`wrangler.jsonc`) is on `main`, so **a push to `main` may publish the site**. Check the live site after pushing; if it did not update, send Badawy a zip to upload in the Cloudflare dashboard.
 
 ## 2. Before you start
 1. Read `akhivex-site/TASKS.md` (what is done, what is waiting, decisions not to revisit) and `akhivex-site/README.md` (structure, rules, assessment scoring).
@@ -14,7 +14,8 @@ Read this file before you run any prompt or change anything. Owner: Badawy.
 4. `og-image.png` is binary. It is in the repo and the zip, not in the Project.
 
 ## 3. Making a change
-- **Work directly on `main`. Do not create a branch unless Badawy asks for one.**
+- **Work directly on `main` and push to it once tests pass (Badawy's standing instruction, 2026-12-05). Do not create a branch unless Badawy asks for one.** If Badawy asks to review first for a task, do that.
+- To get push access, use `add_repo` with access `push`. If the session's permission check blocks a push, do not work around it: tell Badawy exactly that and ask how to proceed.
 - Make the change in the cloned repo, test it (desktop and a 320px phone width, English, Arabic and French where text changed), then commit with a clear message and push to `main`.
 - Service pages are generated: edit `gen/gen.py` and rerun it. Do not hand-edit those four `index.html` files.
 - Keep the site simple, plain files, no database, no Worker, no build step.
