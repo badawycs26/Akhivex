@@ -25,3 +25,4 @@ Government and public sector; banking and financial services; medium and large e
 ## Free tools
 - [AI Readiness Assessment](https://akhivex.com/ai-readiness/): a free 12-question assessment (about 5 minutes, no AI experience needed) of an organization's business, data, technology and organizational foundations for AI, with an instant score and a PDF report.
 - [Strategy Readiness Assessment](https://akhivex.com/strategy-readiness/): a free 12-question assessment (about 5 minutes) of an organization's strategic planning need and readiness, with instant results and a PDF report.
+- [Digital Transformation Readiness Assessment](https://akhivex.com/digital-readiness/): a free 12-question assessment (about 5 minutes) of an organization's digital transformation need and readiness, with instant results and a PDF report.

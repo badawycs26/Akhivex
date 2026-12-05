@@ -35,6 +35,11 @@ Live at akhivex.com on the Cloudflare Worker `cold-disk-08a6`. The build is a **
 - Outcomes: need 5+ with readiness 9+ Ready to engage, 5-8 Scoping, 0-4 Prepare first; need 0-4 No pressing need. Critical gaps Q7, Q8, Q11. Optional unscored urgency field.
 - Same email (Web3Forms assessment key), hCaptcha and print PDF as AI readiness. CTA links to `/#contact`.
 
+## Digital transformation readiness assessment
+- `digital-readiness/` (`data.js`, `assessment.js`, `index.html`; shares `ai-readiness/assessment.css`). 12 questions: A Need (Q1-6, Yes = problem, 2 points), B Readiness (Q7-12, Yes = capability, 2 points). Each 0-12: 0-4 Low, 5-8 Moderate, 9-12 High. Critical Q7, Q8, Q11.
+- Outcomes: High need + High readiness: Ready to Move Forward; High need otherwise: Transformation Needed; Moderate need: Targeted Digital Improvement; Low need: Validate Priorities. Required unscored timing question; always two starting actions.
+- Email (Web3Forms assessment key), hCaptcha and print PDF as the other assessments. Links on the service card and service page only.
+
 ## Decisions
 - Hero: "Transformation that gets delivered." Three facts in the hero box. The 5-step approach appears only once.
 - Do **not** mention the Gulf or "worldwide". Use "Remote-first, on-site when needed".
