@@ -45,3 +45,8 @@ Live at akhivex.com on the Cloudflare Worker `cold-disk-08a6`. The build is a **
 - Do **not** mention the Gulf or "worldwide". Use "Remote-first, on-site when needed".
 - Do **not** show a team or bio section, a phone number or WhatsApp, a LinkedIn link (no company page yet) or a UAE address.
 - Keep the site simple and easy to maintain.
+
+## Technology consulting and delivery readiness assessment
+- `delivery-readiness/` (`data.js`, `assessment.js`, `index.html`; shares `ai-readiness/assessment.css`). 12 questions: A Need (Q1-6, Yes = need, 2 points), B Readiness (Q7-12, Yes = capability, 2 points). Each 0-12: 0-4 Low, 5-8 Moderate, 9-12 High. Critical Q7, Q8, Q11.
+- Outcomes: High need + High readiness: Ready to Engage a Delivery Partner; High need otherwise: Delivery Support Needed; Moderate need: Targeted Support (foundations first if readiness is Low); Low need: Validate Priorities. Required unscored timing question; always two starting actions.
+- Email (Web3Forms assessment key), hCaptcha and print PDF as the other assessments. Links on the Technology Consulting & Delivery card and the programme management page only.

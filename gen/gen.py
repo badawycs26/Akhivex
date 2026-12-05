@@ -73,6 +73,7 @@ def e(x):return x.replace("&","&amp;")
 ASSESS='<a class="btn secondary" href="/ai-readiness/">Free AI Readiness Assessment</a>'
 DASSESS='<a class="btn secondary" href="/digital-readiness/" data-i="da">Free Digital Transformation Readiness Assessment</a>'
 SASSESS='<a class="btn secondary" href="/strategy-readiness/" data-i="sa">Free Strategy Readiness Assessment</a>'
+TASSESS='<a class="btn secondary" href="/delivery-readiness/" data-i="ta">Free Technology Delivery Readiness Assessment</a>'
 LOGO='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 7 12v17l13 8 13-8V12L20 3Z" fill="none" stroke="#58cfda" stroke-width="1.7"/><path d="M20 8 12 14v12l8 5 8-5V14L20 8Z" fill="none" stroke="white" stroke-width="1.5"/><path d="M20 12v16M14 24l6-12 6 12" fill="none" stroke="#58cfda" stroke-width="2" stroke-linecap="round"/></svg>'
 for slug,D in PAGES:
     en=D["en"];url=f"https://akhivex.com/{slug}/"
@@ -83,6 +84,7 @@ for slug,D in PAGES:
         t["pageTitle"]=D[l]["name"]+" | AKHIvex";t["pageDesc"]=D[l]["sub"]
         if slug=="strategy-consulting": t["sa"]={"en":"Free Strategy Readiness Assessment","ar":"تقييم الجاهزية الاستراتيجية المجاني","fr":"Évaluation stratégique gratuite"}[l]
         if slug=="digital-transformation": t["da"]={"en":"Free Digital Transformation Readiness Assessment","ar":"تقييم الجاهزية للتحول الرقمي المجاني","fr":"Évaluation gratuite de préparation à la transformation digitale"}[l]
+        if slug=="programme-management": t["ta"]={"en": "Free Technology Delivery Readiness Assessment", "ar": "تقييم الجاهزية للتنفيذ التقني المجاني", "fr": "Évaluation gratuite de préparation à la réalisation technologique"}[l]
         T[l]=t
     E=T["en"]
     ld=json.dumps({"@context":"https://schema.org","@graph":[{"@type":"Service","name":en["name"],"description":en["sub"],"url":url,"provider":{"@id":"https://akhivex.com/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":en[f"q{i}"],"acceptedAnswer":{"@type":"Answer","text":en[f"a{i}"]}} for i in range(1,5)]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AKHIvex","item":"https://akhivex.com/"},{"@type":"ListItem","position":2,"name":en["name"],"item":url}]}]},ensure_ascii=False)
@@ -106,7 +108,7 @@ for slug,D in PAGES:
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
 <header class="nav"><div class="wrap navin"><a class="brand" href="/" aria-label="AKHIvex home"><span class="mark">{LOGO}</span><span><span class="brandname">AKHI<span>vex</span></span><span class="tag" data-i="tag">TECHNOLOGY PARTNERS</span></span></a><nav class="plinks" aria-label="Main navigation"><a class="hide-sm" href="/#services" data-i="svc">Services</a><a class="hide-sm" href="/#partnership" data-i="part">Partnership</a><a href="/#contact" class="btn" data-i="talk">Let’s talk ↗</a><select class="lang" aria-label="Language" id="lang"><option value="en">EN</option><option value="ar">AR</option><option value="fr">FR</option></select></nav></div></header>
 <main id="main">
-<section class="hero page-hero"><div class="wrap"><div class="crumbs"><a href="/" data-i="home">Home</a> / <span data-i="name">{e(en["name"])}</span></div><div class="eyebrow" data-i="name">{e(en["name"])}</div><h1 data-i="h1">{e(en["h1"])}</h1><p data-i="sub">{e(en["sub"])}</p><div class="actions"><a class="btn" href="/#contact" data-i="discuss">Discuss your requirement ↗</a>{ASSESS if slug=="ai-transformation" else SASSESS if slug=="strategy-consulting" else DASSESS if slug=="digital-transformation" else ""}</div></div></section>
+<section class="hero page-hero"><div class="wrap"><div class="crumbs"><a href="/" data-i="home">Home</a> / <span data-i="name">{e(en["name"])}</span></div><div class="eyebrow" data-i="name">{e(en["name"])}</div><h1 data-i="h1">{e(en["h1"])}</h1><p data-i="sub">{e(en["sub"])}</p><div class="actions"><a class="btn" href="/#contact" data-i="discuss">Discuss your requirement ↗</a>{ASSESS if slug=="ai-transformation" else SASSESS if slug=="strategy-consulting" else DASSESS if slug=="digital-transformation" else TASSESS if slug=="programme-management" else ""}</div></div></section>
 <section class="section"><div class="wrap two"><div><div class="kicker" data-i="ovK">OVERVIEW</div><h2 data-i="ovT">How AKHIvex can help</h2><p class="lead" data-i="intro">{e(en["intro"])}</p></div><div class="highlight"><div class="kicker" data-i="delK">WHAT WE DELIVER</div><div class="ticks">{tick("d")}</div></div></div></section>
 <section class="section soft"><div class="wrap"><div class="kicker" data-i="whoK">WHO IT IS FOR</div><h2 data-i="whoT">Built for complex environments</h2><div class="ticks" style="max-width:760px">{tick("w")}</div></div></section>
 <section class="section"><div class="wrap"><div class="kicker" data-i="howK">HOW WE WORK</div><h2 data-i="howT">From assessment to measurable outcomes</h2><div class="journey">{steps}</div></div></section>
