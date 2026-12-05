@@ -1,0 +1,45 @@
+export const SECTIONS = [
+ {name:"Business Objectives and Processes", short:"Business", q:[
+  {t:"Has your organization identified business processes or activities that could benefit from automation, better data analysis or AI?", e:"Examples: preparing manual reports, answering routine customer questions, entering data from documents."},
+  {t:"Are the key business processes you want to improve documented and understood by the people responsible for them?", e:"Example: a process map, a checklist or a written procedure that staff follow."},
+  {t:"Can your organization define measurable business outcomes for improving these processes, such as reducing costs, saving time or improving service quality?", e:"Example: cut report preparation from two days to two hours, or reduce errors by a third."}],
+  rec:"Choose one or two time-consuming processes, document how they work today, and set a measurable target such as hours saved, cost reduced or fewer errors."},
+ {name:"Data Readiness", short:"Data", q:[
+  {t:"Is the business data required to improve these processes available in digital formats?", e:"Example: records kept in a business system, database or spreadsheet rather than only on paper."},
+  {t:"Is the available data sufficiently accurate, complete and up to date to support business decisions?", e:"Example: customer or sales figures that staff can use without correcting them by hand first."},
+  {t:"Does your organization know who owns its key business data and who is authorized to access it?", e:"Example: you can say who decides who may see customer, financial or employee records."}],
+  rec:"Move the data for those processes into digital form, fix accuracy and completeness problems, and agree who owns the data and who may access it."},
+ {name:"Technology Readiness", short:"Technology", q:[
+  {t:"Can your existing business systems provide access to the data needed for reporting, automation or future AI solutions?", e:"Example: your accounting, sales or HR system can export data or connect to other tools."},
+  {t:"Does your current IT environment have the capacity to support additional digital solutions, integrations or cloud-based services?", e:"Example: enough network capacity, licences and technical support to add a new tool or cloud service."},
+  {t:"Are appropriate cybersecurity, access control and data protection measures in place when introducing new technology?", e:"Example: individual logins, backups, a security check before using a new tool."}],
+  rec:"Check what your key systems can share, confirm that your IT environment can support new services, and put the security basics in place before adding new tools."},
+ {name:"Organization and Implementation Readiness", short:"Organization", q:[
+  {t:"Is there a senior manager willing to sponsor and support initiatives that improve business processes through technology?", e:"Example: a manager who would approve time and a small budget for a trial."},
+  {t:"Can your business and IT teams work together to implement new solutions and adapt existing processes?", e:"Example: business and IT staff have already worked together on a system or process change."},
+  {t:"Does your organization have a defined process for evaluating and approving new technology solutions, including AI, before they are introduced into business operations?", e:"Example: even a simple approval by one manager counts, if it is applied consistently."}],
+  rec:"Name a senior sponsor, bring business and IT teams together for the first initiative, and agree a simple approval step for new technology."}
+];
+export const QUESTIONS = SECTIONS.flatMap(s=>s.q.map(x=>x.t));
+export const EXAMPLES = SECTIONS.flatMap(s=>s.q.map(x=>x.e));
+export const ANSWERS = {yes:"Yes",partially:"Partially",no:"No"};
+export const CRITICAL = [6,9,12];
+export const CRITICAL_NOTE = {6:"Data ownership and access",9:"Cybersecurity and data protection",12:"Approval of new technology"};
+export const INDUSTRIES = ["Banking & Fintech","Government","Insurance","Telecom","Healthcare","Retail","Energy","Technology","Education","Other"];
+export const SIZES = ["1–50 employees","51–250 employees","251–1,000 employees","More than 1,000 employees"];
+export const MAX = 24, SECTION_MAX = 6, COMMENT_MAX = 500;
+const BANDS = [
+ {max:8,name:"Early Foundations",text:"Significant preparation is needed before starting AI initiatives. Focus on business priorities, data foundations, technology capabilities and organizational ownership."},
+ {max:16,name:"Developing Readiness",text:"Some important foundations are already in place, but gaps need to be addressed before moving forward with AI implementation."},
+ {max:24,name:"Strong Foundations",text:"The organization appears well positioned to explore AI opportunities. Focus on selecting valuable use cases and planning practical implementation."}];
+export const QUALIFIER = "These results are an indicative self-assessment based on your answers. They are not an audit, certification or compliance opinion.";
+export const ALL_FULL = "All four areas scored full marks. Choose one or two valuable use cases and plan a small, practical pilot, keeping data ownership, security and technology approval in place as you grow.";
+const TIE = [1,2,3,0];
+const PTS = {yes:2,partially:1,no:0};
+export function score(a){
+ const points=a.map(x=>PTS[x]||0), total=points.reduce((s,p)=>s+p,0);
+ const sections=SECTIONS.map((s,i)=>points.slice(i*3,i*3+3).reduce((x,p)=>x+p,0));
+ const gaps=a.map((x,i)=>({n:i+1,q:QUESTIONS[i],a:x,critical:CRITICAL.includes(i+1)})).filter(g=>g.a!=="yes");
+ const order=[0,1,2,3].filter(i=>sections[i]<SECTION_MAX).sort((x,y)=>sections[x]-sections[y]||TIE.indexOf(x)-TIE.indexOf(y));
+ return {total,sections,band:BANDS.find(b=>total<=b.max),gaps,critical:gaps.filter(g=>g.critical),recs:order.map(i=>({area:SECTIONS[i].name,score:sections[i],text:SECTIONS[i].rec})),allFull:order.length===0};
+}

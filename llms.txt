@@ -1,0 +1,26 @@
+# AKHIvex
+
+> AKHIvex is a technology partner offering strategic consulting, digital and AI transformation, and technology delivery. Website available in English, Arabic and French.
+
+## Services
+- Strategy Planning & Consulting: business and technology strategy, roadmaps and portfolio planning, execution advisory
+- Digital Transformation: process improvement, enterprise modernization, programme and vendor management
+- AI Transformation & Advisory: AI readiness and strategy, use-case prioritization, adoption and governance
+- Technology Consulting & Delivery: IT programme management, infrastructure and data centres, API, integration and modernization
+- B2B Delivery Partnership: delivery leadership and technical capacity for IT consulting firms, system integrators and software companies (not a recruitment or staffing agency)
+
+## Industries
+Government and public sector; banking and financial services; medium and large enterprises; technology and IT services.
+
+## Contact
+- Email: info@akhivex.com
+- Website: https://akhivex.com/
+
+## Service pages
+- [Strategy Planning & Consulting](https://akhivex.com/strategy-consulting/): Set a clear direction, translate priorities into a practical roadmap, and align business and technology around outcomes.
+- [Digital Transformation](https://akhivex.com/digital-transformation/): Move transformation from ambition to coordinated delivery, with the governance and oversight to keep initiatives moving.
+- [AI Transformation & Advisory](https://akhivex.com/ai-transformation/): Identify where AI can create practical business value, then plan adoption and integration responsibly.
+- [Technology Programme & Project Management](https://akhivex.com/programme-management/): Bring business priorities and technical execution together across complex technology initiatives.
+
+## Free tool
+- [AI Readiness Assessment](https://akhivex.com/ai-readiness/): a free 12-question assessment (about 5 minutes, no AI experience needed) of an organization's business, data, technology and organizational foundations for AI, with an instant score and a PDF report.

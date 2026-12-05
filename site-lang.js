@@ -1,0 +1,4 @@
+(function(){function setLang(l){var d=T[l]||T.en;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.body.style.fontFamily=l==="ar"?"Cairo,Arial,sans-serif":l==="fr"?"Manrope,Arial,sans-serif":'"DM Sans",Arial,sans-serif';document.querySelectorAll("[data-i]").forEach(function(el){var v=d[el.dataset.i];if(v!==undefined)el.innerHTML=v});document.title=d.pageTitle;var m=document.querySelector('meta[name="description"]');if(m)m.content=d.pageDesc;var s=document.getElementById("lang");if(s)s.value=l;try{localStorage.setItem("akhivex-lang",l)}catch(e){}}
+var c="en";try{c=localStorage.getItem("akhivex-lang")||"en"}catch(e){}if(!T[c])c="en";if(c!=="en")setLang(c);
+var s=document.getElementById("lang");if(s){s.value=c;s.addEventListener("change",function(e){setLang(e.target.value)})}
+var y=document.getElementById("y");if(y)y.textContent=new Date().getFullYear();})();
