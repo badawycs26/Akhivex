@@ -77,7 +77,7 @@ function results(focus){
  <dl class="det">${det.map(([k,v])=>`<div><dt>${k}</dt><dd dir="auto">${esc(v)}</dd></div>`).join("")}</dl>
  <div class="band">${o.name}</div><h3 class="bhead">${o.head}</h3><p>${o.text}${driverNote}</p>
  ${bar("Strategic need",r.need,r.needLevel)}${bar("Strategic readiness",r.ready,r.readyLevel)}
- <p><strong>Urgency:</strong> ${esc(c.urgency||"Not stated")}<br><strong>Where you stand:</strong> ${o.ready}${engageNote}</p><p class="hint">${QUALIFIER}</p>
+ <p><strong>Urgency:</strong> ${esc(c.urgency||"Not stated")}<br>${o.ready}${engageNote}</p><p class="hint">${QUALIFIER}</p>
  ${r.critical.length?`<div class="warn"><strong>Critical gaps to address</strong><p class="hint">Leadership commitment, alignment and resources decide whether a strategy gets carried out.</p>${list(r.critical,g=>`<li><strong>Q${g.n} (${ANSWERS[g.a]}):</strong> ${esc(g.q)}</li>`)}</div>`:""}
  <div class="actions noprint"><button type="button" class="btn" id="dl">Download My Report (PDF)</button><a class="btn light" href="/#contact" target="_blank" rel="noopener">${o.cta}</a></div><p id="dlmsg" class="hint noprint" role="status">The report opens your browser’s print window. Choose “Save as PDF” as the destination.</p>
  <h3>Key strengths</h3>${r.strengths.length?list(r.strengths,g=>`<li>${g.s}</li>`):"<p>No area was answered with a full “Yes” yet.</p>"}
