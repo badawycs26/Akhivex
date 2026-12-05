@@ -22,5 +22,6 @@ Government and public sector; banking and financial services; medium and large e
 - [AI Transformation & Advisory](https://akhivex.com/ai-transformation/): Identify where AI can create practical business value, then plan adoption and integration responsibly.
 - [Technology Programme & Project Management](https://akhivex.com/programme-management/): Bring business priorities and technical execution together across complex technology initiatives.
 
-## Free tool
+## Free tools
 - [AI Readiness Assessment](https://akhivex.com/ai-readiness/): a free 12-question assessment (about 5 minutes, no AI experience needed) of an organization's business, data, technology and organizational foundations for AI, with an instant score and a PDF report.
+- [Strategy Readiness Assessment](https://akhivex.com/strategy-readiness/): a free 12-question assessment (about 5 minutes) of an organization's strategic planning need and readiness, with instant results and a PDF report.

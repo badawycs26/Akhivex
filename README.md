@@ -7,11 +7,12 @@ Live at akhivex.com on the Cloudflare Worker `cold-disk-08a6`. The build is a **
 **Task list:** `akhivex-site/TASKS.md`. Read it before starting, and update it when you finish. `ai-readiness/V8-SPEC.md` is superseded by this README and TASKS.md.
 
 ## Files
-- `index.html`: homepage with inline CSS and a trilingual text object `T={en,ar,fr}` (`data-i` text, `data-ph` placeholders). Has the "AI Readiness" menu item, the banner under the hero and a link on the AI service card.
+- `index.html`: homepage with inline CSS and a trilingual text object `T={en,ar,fr}` (`data-i` text, `data-ph` placeholders). No assessment or "Strategy" menu items. Has the AI banner under the hero and a link on the AI service card.
 - `contact.js`: contact form to Web3Forms (country and mobile required).
 - `site.css`, `site-lang.js`: shared styles and language switching for the service pages.
 - `strategy-consulting/`, `digital-transformation/`, `ai-transformation/`, `programme-management/`: **generated** by `gen/gen.py`. Edit the text there, then rerun it. It keeps the assessment button on the AI page and the privacy link in the footers.
 - `ai-readiness/`: the 12-question assessment, all in the browser. `data.js` (questions, examples, scoring, bands, critical questions, recommendation text), `assessment.js` (one-page form, hCaptcha, sends to Web3Forms with its own access key, results page, print report), `assessment.css` (includes the print stylesheet), `index.html`. No pdf-lib any more.
+- `strategy-readiness/`: the Strategy Readiness Assessment (`data.js`, `assessment.js`, `index.html`; shares `ai-readiness/assessment.css`). See below.
 - `privacy/index.html`: privacy policy (English only, draft, needs a legal review). Mentions optional comments.
 - `_headers` (security headers and CSP allowing Web3Forms and hCaptcha), `robots.txt`, `sitemap.xml`, `llms.txt`, `favicon.svg`.
 - `og-image.png` is binary and not stored in the Project. If the sandbox files are gone, ask Badawy to attach the latest zip.
@@ -27,6 +28,11 @@ Live at akhivex.com on the Cloudflare Worker `cold-disk-08a6`. The build is a **
 - Email: through Web3Forms (free) with the assessment key, to info@akhivex.com: contact details, score, section scores, critical gaps, identified gaps, all answers with comments, and a separate Comments field. **No confirmation email to the visitor, and the page must not promise one.** No paid plan, no Worker, no database.
 - Session storage key: `akhivex-ai-readiness-v8` (old 20-question data is ignored). Comments are escaped on screen.
 - Spam check: honeypot plus hCaptcha through Web3Forms (Turnstile is a paid Web3Forms feature).
+
+## Strategy readiness assessment
+- 12 questions: A Strategic Need (Q1-6), B Strategic Readiness (Q7-12). Need: Q1-5 scored in reverse (No 2, Partially 1, Yes 0), Q6 Yes 2. Readiness: Yes 2. Each 0-12: 0-4 Low, 5-8 Moderate, 9-12 High.
+- Outcomes: need 5+ with readiness 9+ Ready to engage, 5-8 Scoping, 0-4 Prepare first; need 0-4 No pressing need. Critical gaps Q7, Q8, Q11. Optional unscored urgency field.
+- Same email (Web3Forms assessment key), hCaptcha and print PDF as AI readiness. CTA links to `/#contact`.
 
 ## Decisions
 - Hero: "Transformation that gets delivered." Three facts in the hero box. The 5-step approach appears only once.
