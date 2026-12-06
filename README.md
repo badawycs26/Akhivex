@@ -50,3 +50,6 @@ Live at akhivex.com on the Cloudflare Worker `cold-disk-08a6`. The build is a **
 - `delivery-readiness/` (`data.js`, `assessment.js`, `index.html`; shares `ai-readiness/assessment.css`). 12 questions: A Need (Q1-6, Yes = need, 2 points), B Readiness (Q7-12, Yes = capability, 2 points). Each 0-12: 0-4 Low, 5-8 Moderate, 9-12 High. Critical Q7, Q8, Q11.
 - Outcomes: High need + High readiness: Ready to Engage a Delivery Partner; High need otherwise: Delivery Support Needed; Moderate need: Targeted Support (foundations first if readiness is Low); Low need: Validate Priorities. Required unscored timing question; always two starting actions.
 - Email (Web3Forms assessment key), hCaptcha and print PDF as the other assessments. Links on the Technology Consulting & Delivery card and the programme management page only.
+
+## Contact options
+- The header has a **Contact us** dropdown (Send an enquiry, Book a 30-minute call via Cal.com, Email us) on the homepage, the service pages, the four assessment pages and `/privacy/` (`nav.js`). The homepage body has no Book-a-call buttons; booking is only in the menu.
