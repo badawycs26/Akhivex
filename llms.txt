@@ -7,7 +7,7 @@
 - Digital Transformation: process improvement, enterprise modernization, programme and vendor management
 - AI Transformation & Advisory: AI readiness and strategy, use-case prioritization, adoption and governance
 - Technology Consulting & Delivery: IT programme management, infrastructure and data centres, API, integration and modernization
-- B2B Delivery Partnership: delivery leadership and technical capacity for IT consulting firms, system integrators and software companies (not a recruitment or staffing agency)
+- B2B Delivery Partnership: delivery leadership and technical capacity for IT consulting firms, system integrators and software companies (not a recruitment or staffing agency). Partnership models: co-delivery, subcontracting and white-label delivery
 
 ## Industries
 Government and public sector; banking and financial services; medium and large enterprises; technology and IT services.
